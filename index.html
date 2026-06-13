@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>體育生生涯航向：大專院校科系探索導航儀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B132B',
+                            card: '#1C2541',
+                            accent: '#F26419', // 動能橘
+                            secondary: '#33D17A', // 活力綠
+                            muted: '#6E7E95',
+                            highlight: '#3A86FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B132B;
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        /* 自訂美化滾動條 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B132B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2541;
+            border-radius: 999px;
+            border: 2px solid #0B132B;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F26419;
+        }
+        .step-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #1C2541 25%, #2a375c 50%, #1C2541 75%);
+            background-size: 200% 100%;
+            animation: loading-shimmer 1.5s infinite;
+        }
+        @keyframes loading-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <header class="border-b border-slate-800 bg-brand-dark/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-gradient-to-tr from-brand-accent to-yellow-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-brand-accent/20">
+                    <i class="fa-solid fa-compass-drafting text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300">
+                        體育生生涯航向導航儀
+                    </h1>
+                    <p class="text-xs text-brand-muted">專為高中體育班與運動特長生打造的雙軌發展探索系統</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-brand-secondary animate-ping"></span>
+                <span class="text-slate-300">台灣大專院校最新招生數據庫連線</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        <!-- Progress Bar Card -->
+        <div class="bg-brand-card/50 rounded-2xl p-6 border border-slate-800 mb-8 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-bold text-slate-400">航向進度探索</span>
+                <span class="text-sm font-extrabold text-brand-accent" id="progress-percentage">25% Complete</span>
+            </div>
+            <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/50">
+                <div id="progress-bar" class="bg-gradient-to-r from-brand-accent via-orange-500 to-brand-secondary h-full rounded-full step-transition" style="width: 25%"></div>
+            </div>
+            <!-- Steps Names (Desktop) -->
+            <div class="grid grid-cols-4 gap-2 mt-4 text-xs text-center font-medium">
+                <div id="step-label-1" class="text-brand-accent font-bold">1. 運動專長</div>
+                <div id="step-label-2" class="text-slate-500">2. 延續意願</div>
+                <div id="step-label-3" class="text-slate-500">3. 第二興趣</div>
+                <div id="step-label-4" class="text-slate-500">4. 航向推薦</div>
+            </div>
+        </div>
+
+        <div id="step-card-1" class="step-card step-transition opacity-100 block">
+            <div class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 text-8xl text-slate-800/20 font-black pointer-events-none select-none">01</div>
+                
+                <h2 class="text-2xl font-black mb-2 flex items-center gap-3 text-white">
+                    <span class="text-brand-accent"><i class="fa-solid fa-running"></i></span>
+                    填入或選擇您的「運動專長」
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">這是你的核心優勢。無論是專項運動或是綜合體能特長，請填寫在下方。我們也為你準備了台灣常見的體育專長，點擊可快速填入！</p>
+                
+                <!-- Inputs -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">主要運動項目：</label>
+                        <input type="text" id="input-sport" placeholder="例如：田徑、羽球、跆拳道、棒球..." class="w-full bg-slate-900 border-2 border-slate-700 rounded-xl px-4 py-3.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-accent transition duration-200 text-lg font-medium">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-400 mb-3">熱門體育專長快捷標籤：</label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="setSport('田徑')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">田徑</button>
+                            <button onclick="setSport('籃球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">籃球</button>
+                            <button onclick="setSport('羽球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">羽球</button>
+                            <button onclick="setSport('桌球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">桌球</button>
+                            <button onclick="setSport('棒球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">棒球</button>
+                            <button onclick="setSport('排球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">排球</button>
+                            <button onclick="setSport('游泳')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">游泳</button>
+                            <button onclick="setSport('跆拳道')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">跆拳道</button>
+                            <button onclick="setSport('柔道')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">柔道</button>
+                            <button onclick="setSport('射箭')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">射箭</button>
+                            <button onclick="setSport('舉重')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">舉重</button>
+                            <button onclick="setSport('足球')" class="sport-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 transition duration-150">足球</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex justify-end mt-8 pt-6 border-t border-slate-800">
+                    <button onclick="nextStep(2)" class="px-6 py-3 bg-brand-accent hover:bg-orange-600 active:scale-95 text-white font-bold rounded-xl flex items-center gap-2 transition shadow-lg shadow-brand-accent/20">
+                        繼續下一步 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-card-2" class="step-card step-transition opacity-0 hidden">
+            <div class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 text-8xl text-slate-800/20 font-black pointer-events-none select-none">02</div>
+                
+                <h2 class="text-2xl font-black mb-2 flex items-center gap-3 text-white">
+                    <span class="text-brand-accent"><i class="fa-solid fa-trophy"></i></span>
+                    大學階段是否要繼續「體育專長訓練」？
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">這關係到你未來的訓練強度與大專聯賽參與。請選擇最符合你心之所向的生涯設定：</p>
+                
+                <!-- Custom Radio Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="intensity-container">
+                    <!-- Option A -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="intensity" value="繼續專業高強度訓練" class="sr-only peer" checked>
+                        <div class="h-full bg-slate-900 border-2 border-slate-700 peer-checked:border-brand-accent peer-checked:bg-brand-accent/5 rounded-2xl p-5 hover:border-slate-500 transition duration-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-slate-700 flex items-center justify-center text-brand-accent mb-4 transition">
+                                    <i class="fa-solid fa-fire text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2 text-white">全力以赴型</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">「繼續專業、高強度訓練」</p>
+                                <p class="text-xs text-slate-500 mt-2">目標是參加全大運、代表國家或打職業聯賽。希望能就讀體育、運動競技相關科系並持續高水準訓練。</p>
+                            </div>
+                            <span class="inline-block mt-4 text-xs font-bold text-brand-accent opacity-0 peer-checked:opacity-100">已選擇 <i class="fa-solid fa-circle-check"></i></span>
+                        </div>
+                    </label>
+
+                    <!-- Option B -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="intensity" value="不再繼續高強度訓練，轉向跨領域發展" class="sr-only peer">
+                        <div class="h-full bg-slate-900 border-2 border-slate-700 peer-checked:border-brand-secondary peer-checked:bg-brand-secondary/5 rounded-2xl p-5 hover:border-slate-500 transition duration-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-slate-700 flex items-center justify-center text-brand-secondary mb-4 transition">
+                                    <i class="fa-solid fa-briefcase text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2 text-white">跨界探索型</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">「不再繼續高強度專項訓練」</p>
+                                <p class="text-xs text-slate-500 mt-2">希望將運動精神作為人生基底，但在大學主攻全新非體育專業領域，朝其他興趣、產業方向深度發展。</p>
+                            </div>
+                            <span class="inline-block mt-4 text-xs font-bold text-brand-secondary opacity-0 peer-checked:opacity-100">已選擇 <i class="fa-solid fa-circle-check"></i></span>
+                        </div>
+                    </label>
+
+                    <!-- Option C -->
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="intensity" value="彈性調整，想了解運動與第二興趣如何雙軌並進" class="sr-only peer">
+                        <div class="h-full bg-slate-900 border-2 border-slate-700 peer-checked:border-brand-highlight peer-checked:bg-brand-highlight/5 rounded-2xl p-5 hover:border-slate-500 transition duration-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-slate-800 group-hover:bg-slate-700 flex items-center justify-center text-brand-highlight mb-4 transition">
+                                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2 text-white">雙軌彈性型</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">「看狀況、想了解雙軌如何並進」</p>
+                                <p class="text-xs text-slate-500 mt-2">保持彈性。可能在社團、一般組延續興趣，或希望就讀可將「運動」與「第二興趣」良好結合的混血科系。</p>
+                            </div>
+                            <span class="inline-block mt-4 text-xs font-bold text-brand-highlight opacity-0 peer-checked:opacity-100">已選擇 <i class="fa-solid fa-circle-check"></i></span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between mt-8 pt-6 border-t border-slate-800">
+                    <button onclick="prevStep(1)" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> 回上一步
+                    </button>
+                    <button onclick="nextStep(3)" class="px-6 py-3 bg-brand-accent hover:bg-orange-600 text-white font-bold rounded-xl flex items-center gap-2 transition shadow-lg shadow-brand-accent/20">
+                        繼續下一步 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-card-3" class="step-card step-transition opacity-0 hidden">
+            <div class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 text-8xl text-slate-800/20 font-black pointer-events-none select-none">03</div>
+                
+                <h2 class="text-2xl font-black mb-2 flex items-center gap-3 text-white">
+                    <span class="text-brand-accent"><i class="fa-solid fa-lightbulb"></i></span>
+                    除了運動，你還有什麼「感興趣的事物」？
+                </h2>
+                <p class="text-sm text-slate-400 mb-6">這就是你的「跨界超能力」！未來的世界最看重跨領域結合。即使只是稍微有興趣、或平常上網喜歡看的，都可以寫下來。</p>
+                
+                <!-- Inputs -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-300 mb-2">請填入你有興趣的事物（可多填）：</label>
+                        <textarea id="input-interest" rows="3" placeholder="例如：程式設計、機電維修、電腦繪圖、攝影、影片剪接、商業行銷、寵物美容、外語..." class="w-full bg-slate-900 border-2 border-slate-700 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-accent transition duration-200 text-base font-medium resize-none"></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-400 mb-3">跨界亮點快捷標籤（點選可累加）：</label>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="appendInterest('程式設計')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">💻 程式設計</button>
+                            <button onclick="appendInterest('機電整合與修理')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">⚙️ 機電/家電維修</button>
+                            <button onclick="appendInterest('電腦繪圖與設計')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">🎨 電腦繪圖/UI設計</button>
+                            <button onclick="appendInterest('攝影與拍照技術')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">📷 人像/運動攝影</button>
+                            <button onclick="appendInterest('影片剪輯與後製')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">🎬 影片剪接/社群短片</button>
+                            <button onclick="appendInterest('餐飲與烘焙')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">🍞 餐飲烘焙</button>
+                            <button onclick="appendInterest('社群行銷與經營')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">📈 網路行銷/自媒體</button>
+                            <button onclick="appendInterest('運動傷害防護與復健')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">🩹 運動傷害防護</button>
+                            <button onclick="appendInterest('外語與國際交流')" class="interest-tag px-3.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm hover:bg-slate-700 hover:border-slate-500 hover:text-brand-secondary transition duration-150">🗣️ 英文與外語</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between mt-8 pt-6 border-t border-slate-800">
+                    <button onclick="prevStep(2)" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl flex items-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> 回上一步
+                    </button>
+                    <button onclick="generateSummaryAndPrompt()" class="px-6 py-3 bg-gradient-to-r from-brand-accent to-yellow-600 hover:brightness-110 active:scale-95 text-white font-extrabold rounded-xl flex items-center gap-2 transition shadow-lg shadow-brand-accent/20">
+                        生成航向報告 <i class="fa-solid fa-compass"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step-card-4" class="step-card step-transition opacity-0 hidden">
+            <!-- Summary of inputs -->
+            <div class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative mb-8">
+                <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                    <span class="text-brand-secondary"><i class="fa-solid fa-circle-check"></i></span> 
+                    我的探索藍圖摘要
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-slate-400 block text-xs mb-1">運動專長</span>
+                        <span class="text-white font-bold text-lg" id="summary-sport">未填寫</span>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-slate-400 block text-xs mb-1">大學訓練意願</span>
+                        <span class="text-white font-bold text-sm" id="summary-intensity">未選擇</span>
+                    </div>
+                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <span class="text-slate-400 block text-xs mb-1">感興趣的第二領域</span>
+                        <span class="text-white font-bold text-sm" id="summary-interest">未填寫</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prompt Box & AI Action -->
+            <div class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative mb-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                    <div>
+                        <h3 class="text-lg font-black text-white flex items-center gap-2">
+                            <span class="text-brand-accent"><i class="fa-solid fa-code"></i></span>
+                            生成生涯 AI 提示詞 (Prompt)
+                        </h3>
+                        <p class="text-xs text-slate-400">已將三個填寫欄位組合成精準的升學分析提示詞</p>
+                    </div>
+                    <button onclick="copyPromptText()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-copy"></i> 複製提示詞
+                    </button>
+                </div>
+                
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs font-mono text-slate-300 max-h-40 overflow-y-auto mb-6" id="prompt-display">
+                    Prompt 將顯示於此...
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-slate-800 pt-6">
+                    <button onclick="prevStep(3)" class="w-full sm:w-auto px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-arrow-left"></i> 修改資料
+                    </button>
+                    <!-- Trigger Search Grounded recommendation directly -->
+                    <button onclick="callAIRecommendation()" id="ai-btn" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-accent via-orange-500 to-yellow-500 hover:scale-[1.02] active:scale-95 text-white font-black rounded-xl flex items-center justify-center gap-2 transition shadow-xl shadow-brand-accent/20 text-lg">
+                        <i class="fa-solid fa-wand-magic-sparkles animate-spin"></i> 啟動 AI 推薦大專校系 (使用 Google 搜尋)
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Output Card -->
+            <div id="ai-result-section" class="hidden">
+                <!-- Loading State -->
+                <div id="ai-loading" class="bg-brand-card rounded-3xl p-8 border border-slate-800 text-center shadow-2xl hidden">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-accent/10 text-brand-accent mb-4 animate-bounce">
+                        <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">AI 教練正在熱身規劃中...</h3>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto mb-6" id="loading-message">正透過 Google 搜尋查找台灣各大學最新體育特長招生資訊與第二興趣相關學科...</p>
+                    <div class="w-48 mx-auto bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-brand-accent to-brand-secondary h-full animate-pulse" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Result Content -->
+                <div id="ai-success" class="bg-brand-card rounded-3xl p-6 md:p-8 border border-slate-800 shadow-2xl relative hidden">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-brand-secondary"></span>
+                            <h3 class="text-xl font-black text-white">客製化大專院校與生涯探索報告</h3>
+                        </div>
+                        <button onclick="printReport()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-print"></i> 列印 / 儲存 PDF
+                        </button>
+                    </div>
+
+                    <!-- Search Grounding Citation Alert -->
+                    <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800 mb-6 flex items-center gap-2.5 text-xs text-brand-muted">
+                        <i class="fa-solid fa-circle-info text-brand-highlight text-sm"></i>
+                        <span>本報告已整合 <strong>Google 實時網路搜尋</strong>，精準比對台灣各大專院校（包含體育專科與綜合大學）的體育班升學、甄審甄試、單獨招生與跨領域科系招生簡章。</span>
+                    </div>
+
+                    <!-- Main Markdown Styled Content Container -->
+                    <div id="report-content" class="prose prose-invert max-w-none text-slate-300 space-y-6 text-sm leading-relaxed">
+                        <!-- Content will be injected dynamically here -->
+                    </div>
+
+                    <!-- Grounding Sources -->
+                    <div id="grounding-sources-section" class="mt-8 pt-6 border-t border-slate-800 hidden">
+                        <h4 class="text-xs font-bold text-slate-400 mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-link"></i> 實時資訊來源與大專校系招生網頁連結：
+                        </h4>
+                        <div id="sources-container" class="flex flex-wrap gap-2">
+                            <!-- Dynamic citation links will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-brand-dark py-6 mt-12 text-center text-xs text-brand-muted">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p>© 2026 體育生生涯航向導航儀 - 專為台灣高中體育班、體育特長學生升學設計</p>
+            <p>引導學生勇敢跨界，兼顧運動專長與第二專長發展，開創多元人生道路</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global state variable
+        let currentStep = 1;
+        const totalSteps = 4;
+        let selectedSport = '';
+        let selectedIntensity = '繼續專業高強度訓練';
+        let typedInterest = '';
+
+        // Sports tag helper
+        function setSport(name) {
+            document.getElementById('input-sport').value = name;
+            // Add custom animation feedback
+            const tags = document.querySelectorAll('.sport-tag');
+            tags.forEach(tag => {
+                if (tag.textContent === name) {
+                    tag.classList.add('bg-brand-accent', 'border-brand-accent', 'text-white');
+                    tag.classList.remove('bg-slate-800', 'border-slate-700');
+                } else {
+                    tag.classList.remove('bg-brand-accent', 'border-brand-accent', 'text-white');
+                    tag.classList.add('bg-slate-800', 'border-slate-700');
+                }
+            });
+        }
+
+        // Interest tag helper (Appending/toggling)
+        function appendInterest(interest) {
+            const currentVal = document.getElementById('input-interest').value.trim();
+            if (currentVal.includes(interest)) {
+                // If already exists, do nothing or let user know
+                return;
+            }
+            if (currentVal === '') {
+                document.getElementById('input-interest').value = interest;
+            } else {
+                document.getElementById('input-interest').value = currentVal + '、' + interest;
+            }
+        }
+
+        // STEP NAVIGATION
+        function updateProgress() {
+            const percentage = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progress-percentage').textContent = `${percentage}% 已完成`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            // Active step labels styling
+            for (let i = 1; i <= totalSteps; i++) {
+                const label = document.getElementById(`step-label-${i}`);
+                if (i < currentStep) {
+                    label.className = "text-brand-secondary font-bold flex items-center justify-center gap-1";
+                    label.innerHTML = `<i class="fa-solid fa-circle-check"></i> Step ${i}`;
+                } else if (i === currentStep) {
+                    label.className = "text-brand-accent font-extrabold scale-105 transition-transform duration-300";
+                    if (i === 1) label.innerText = "1. 運動專長";
+                    if (i === 2) label.innerText = "2. 延續意願";
+                    if (i === 3) label.innerText = "3. 第二興趣";
+                    if (i === 4) label.innerText = "4. 航向推薦";
+                } else {
+                    label.className = "text-slate-500 font-normal";
+                    if (i === 1) label.innerText = "1. 運動專長";
+                    if (i === 2) label.innerText = "2. 延續意願";
+                    if (i === 3) label.innerText = "3. 第二興趣";
+                    if (i === 4) label.innerText = "4. 航向推薦";
+                }
+            }
+        }
+
+        function nextStep(step) {
+            // Validation
+            if (currentStep === 1) {
+                selectedSport = document.getElementById('input-sport').value.trim();
+                if (!selectedSport) {
+                    alert('請填寫或點選一個運動專長，以便 AI 為您推薦！');
+                    return;
+                }
+            }
+            if (currentStep === 2) {
+                const selectedRadio = document.querySelector('input[name="intensity"]:checked');
+                if (selectedRadio) {
+                    selectedIntensity = selectedRadio.value;
+                }
+            }
+
+            // Hide all step cards
+            for (let i = 1; i <= totalSteps; i++) {
+                const card = document.getElementById(`step-card-${i}`);
+                card.classList.add('hidden', 'opacity-0');
+                card.classList.remove('block', 'opacity-100');
+            }
+
+            // Show target card
+            const targetCard = document.getElementById(`step-card-${step}`);
+            targetCard.classList.remove('hidden');
+            setTimeout(() => {
+                targetCard.classList.remove('opacity-0');
+                targetCard.classList.add('opacity-100', 'block');
+            }, 50);
+
+            currentStep = step;
+            updateProgress();
+        }
+
+        function prevStep(step) {
+            // Hide all step cards
+            for (let i = 1; i <= totalSteps; i++) {
+                const card = document.getElementById(`step-card-${i}`);
+                card.classList.add('hidden', 'opacity-0');
+                card.classList.remove('block', 'opacity-100');
+            }
+
+            // Show target card
+            const targetCard = document.getElementById(`step-card-${step}`);
+            targetCard.classList.remove('hidden');
+            setTimeout(() => {
+                targetCard.classList.remove('opacity-0');
+                targetCard.classList.add('opacity-100', 'block');
+            }, 50);
+
+            currentStep = step;
+            updateProgress();
+        }
+
+        let generatedPromptText = "";
+        function generateSummaryAndPrompt() {
+            // Grab latest values
+            selectedSport = document.getElementById('input-sport').value.trim();
+            const intensityRadio = document.querySelector('input[name="intensity"]:checked');
+            selectedIntensity = intensityRadio ? intensityRadio.value : '繼續專業高強度訓練';
+            typedInterest = document.getElementById('input-interest').value.trim() || '無額外填寫其他興趣';
+
+            // Check if step 3 has interest
+            if (typedInterest === '無額外填寫其他興趣') {
+                typedInterest = "尚未明確探索出第二興趣，但對各行各業抱持開放態度";
+            }
+
+            // Fill summary boxes
+            document.getElementById('summary-sport').textContent = selectedSport;
+            document.getElementById('summary-intensity').textContent = selectedIntensity;
+            document.getElementById('summary-interest').textContent = typedInterest.length > 30 ? typedInterest.substring(0, 30) + "..." : typedInterest;
+
+            // Compile the ultimate Taiwan sports student guidance prompt
+            generatedPromptText = `你是一位輔導台灣高中體育班與體育專長學生的資深生涯規劃與升學輔導專家。
+請利用 Google Search 網路搜尋功能，查找台灣大專院校最新、最真實的招生管道資訊，針對以下學生的獨特背景，提供一份專業、溫暖、務實且具有啟發性的「跨界生涯發展與大專院校科系推薦報告」。
+
+學生探索藍圖：
+1. 主要運動專長項目：${selectedSport}
+2. 大學階段繼續運動訓練意願：${selectedIntensity}
+3. 課業/運動之外的第二興趣、技藝或感興趣之領域：${typedInterest}
+
+請將本報告規劃為以下四個核心板塊（請使用 Markdown 格式輸出，語氣要親切、熱血、充滿鼓勵）：
+
+1. 🏆 運動專長 × 第二興趣：【跨界優勢與新型態職業分析】
+   - 請具體分析如何將學生的「${selectedSport}」與第二興趣「${typedInterest}」結合。
+   - 給出 2-3 個「複合型」的新型態職業或發展方向（例如：棒球 + 程式設計 => 運動數據分析師；羽球 + 影片剪接 => 運動新媒體創作者、分析自媒體；體育專長 + 攝影 => 專業運動攝影師、運動賽事行銷公關）。
+
+2. 🎓 推薦台灣大專院校與科系（請推薦 3-5 所具體大學與科系）
+   - 需要區分兩種方向：
+     A. 如果是「體育/運動管理相關科系」（如台體大、國體大、北市大、師大體育/運休等），請推薦適合的科系，並寫出如何與第二興趣結合。
+     B. 如果是「第二興趣之專業科系」（如美容美髮/傳播設計/資訊工程/電機等學系），請推薦在該領域著名，且對體育績優生友善（有釋出招生名額、或有運動代表隊能讓其保持部分運動參與）的大學。
+   - 請列出具體學校名稱（如：國立臺灣體育運動大學、輔仁大學、台北市立大學、醒吾科技大學、國立臺灣師範大學等，請精準比對台灣學校）。
+
+3. 📝 升學入學管道與準備方針建議
+   - 請根據台灣現行針對體育生的招生管道（如：中等以上學校運動績優學生升學輔導之「甄審」、「甄試」、各校「運動獨招」、或是「個人申請」等），說明此類跨領域學生該如何準備，有哪些注意事項。
+   - 提醒其術科與第二興趣備審資料的平衡技巧。
+
+4. 💡 導航教練的熱血勉勵
+   - 給予高中體育生溫暖、肯定其多年訓練抗壓性與紀律的溫暖結語。`;
+
+            // Render on screen
+            document.getElementById('prompt-display').textContent = generatedPromptText;
+
+            // Move to Step 4 card
+            nextStep(4);
+        }
+
+        // Copy mechanism
+        function copyPromptText() {
+            const displayBox = document.getElementById('prompt-display');
+            
+            // Create a temporary textarea to perform copy
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = generatedPromptText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert('提示詞複製成功！您可以將其貼到其他 AI 工具中。');
+                } else {
+                    alert('複製失敗，請手動圈選複製。');
+                }
+            } catch (err) {
+                alert('您的瀏覽器不支援一鍵複製，請手動複製。');
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Loading animation messages
+        const loadingMessages = [
+            "正在連線 Google 搜尋台灣最新體育升學管道...",
+            "正在為您比對體育班甄試、甄審與獨招簡章...",
+            "正在尋找將您的運動專長與第二興趣完美結合的混血科系...",
+            "AI 導航教練正在撰寫專屬您的雙軌生涯大腦報告...",
+            "規劃跨領域就業地圖中，請稍候..."
+        ];
+
+        let loadingInterval;
+        function startLoadingMessages() {
+            let index = 0;
+            const messageEl = document.getElementById('loading-message');
+            messageEl.textContent = loadingMessages[0];
+            
+            loadingInterval = setInterval(() => {
+                index = (index + 1) % loadingMessages.length;
+                messageEl.textContent = loadingMessages[index];
+            }, 3500);
+        }
+
+        // Parse markdown subset for simple bolding, lists, and headings to render beautifully
+        function parseSimpleMarkdown(text) {
+            // Replace headings
+            text = text.replace(/### (.*?)\n/g, '<h4 class="text-base font-bold text-brand-secondary mt-4 mb-2">$1</h4>');
+            text = text.replace(/## (.*?)\n/g, '<h3 class="text-lg font-black text-white border-b border-slate-800 pb-2 mt-6 mb-3 flex items-center gap-2">$1</h3>');
+            text = text.replace(/# (.*?)\n/g, '<h2 class="text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-500 mt-8 mb-4">$1</h2>');
+            
+            // Replace Bold
+            text = text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-extrabold">$1</strong>');
+            
+            // Replace lists
+            text = text.replace(/^- (.*?)\n/gm, '<li class="ml-4 list-disc text-slate-300 py-0.5">$1</li>');
+            text = text.replace(/^\* (.*?)\n/gm, '<li class="ml-4 list-disc text-slate-300 py-0.5">$1</li>');
+            
+            // Handle bullet containers
+            text = text.replace(/((?:<li class="ml-4 list-disc text-slate-300 py-0.5">.*?<\/li>\n?)+)/g, '<ul class="space-y-1 my-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800/80">$1</ul>');
+
+            // Line breaks
+            text = text.replace(/\n\n/g, '<p class="mb-4 text-slate-300"></p>');
+            text = text.replace(/\n/g, '<br>');
+
+            return text;
+        }
+
+        async function callAIRecommendation() {
+            // Show result block and loading screen
+            document.getElementById('ai-result-section').classList.remove('hidden');
+            document.getElementById('ai-loading').classList.remove('hidden');
+            document.getElementById('ai-success').classList.add('hidden');
+            document.getElementById('grounding-sources-section').classList.add('hidden');
+            
+            // Disable button
+            const aiBtn = document.getElementById('ai-btn');
+            aiBtn.disabled = true;
+            aiBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> 生涯報告分析中...`;
+
+            startLoadingMessages();
+
+            // Construct payload with Search Grounding
+            const systemPrompt = "你是一位熱血且專業的台灣高中體育生生涯規劃教練。請使用 Google Search Grounding 搜尋技術來檢索台灣真實大專院校的科系，並專注於提供實務可行的雙軌跨界發展建議（結合運動專長與第二興趣）。請不要胡言亂語或提供不存在的台灣校系。";
+            
+            const apiKey = ""; // Left empty for automatic runtime injection in Canvas
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: generatedPromptText }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            // Implement exponential backoff for resilience
+            let response;
+            let success = false;
+            let delay = 1000;
+            const maxRetries = 3;
+
+            for (let attempt = 0; attempt < maxRetries; attempt++) {
+                try {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        success = true;
+                        break;
+                    }
+                } catch (e) {
+                    console.debug(`Attempt ${attempt + 1} failed. Retrying in ${delay}ms...`);
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+
+            clearInterval(loadingInterval);
+
+            if (success) {
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    
+                    // Render HTML with our simplified markdown parser
+                    const htmlContent = parseSimpleMarkdown(text);
+                    document.getElementById('report-content').innerHTML = htmlContent;
+
+                    // Extract search grounding metadata sources
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+
+                    // Render sources if any exist
+                    if (sources.length > 0) {
+                        const sourcesContainer = document.getElementById('sources-container');
+                        sourcesContainer.innerHTML = ''; // clear
+                        
+                        // Deduplicate sources
+                        const uniqueSources = [];
+                        const seenUris = new Set();
+                        for (const src of sources) {
+                            if (!seenUris.has(src.uri)) {
+                                seenUris.add(src.uri);
+                                uniqueSources.push(src);
+                            }
+                        }
+
+                        uniqueSources.forEach(source => {
+                            const a = document.createElement('a');
+                            a.href = source.uri;
+                            a.target = '_blank';
+                            a.className = "inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 hover:text-brand-accent text-xs rounded-lg transition border border-slate-700/80 max-w-xs truncate";
+                            a.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square text-xxs"></i> ${source.title}`;
+                            sourcesContainer.appendChild(a);
+                        });
+                        document.getElementById('grounding-sources-section').classList.remove('hidden');
+                    }
+
+                    // Reveal Content
+                    document.getElementById('ai-loading').classList.add('hidden');
+                    document.getElementById('ai-success').classList.remove('hidden');
+                    
+                    // Scroll to result smoothly
+                    document.getElementById('ai-success').scrollIntoView({ behavior: 'smooth' });
+
+                } else {
+                    document.getElementById('loading-message').textContent = "抱歉，分析過程中發生異常，請重新嘗試或複製提示詞手動至 Gemini 查詢。";
+                }
+            } else {
+                document.getElementById('ai-loading').classList.add('hidden');
+                alert("伺服器連線繁忙中，請稍候再重試或複製提示詞至其他視窗使用。");
+            }
+
+            // Restore button
+            aiBtn.disabled = false;
+            aiBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> 重新產生生涯推薦 (使用 Google 搜尋)`;
+        }
+
+        function printReport() {
+            const reportHTML = document.getElementById('ai-success').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>高中體育生生涯航向報告</title>
+                    <` + `script src="https://cdn.tailwindcss.com"></` + `script>
+                    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Noto Sans TC', sans-serif; background: #fff; color: #1a1a1a; padding: 40px; }
+                        h2, h3, h4 { color: #f26419 !important; font-weight: bold; }
+                        a { color: #3a86ff; text-decoration: underline; }
+                        ul { padding-left: 20px; list-style-type: disc; margin-bottom: 16px; }
+                        p { margin-bottom: 12px; line-height: 1.6; }
+                    </style>
+                </head>
+                <body>
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div style="border-bottom: 3px solid #f26419; padding-bottom: 20px; margin-bottom: 30px;">
+                            <h1 style="font-size: 28px; font-weight: 900; margin: 0;">🏆 體育生雙軌生涯航向報告書</h1>
+                            <p style="color: #666; font-size: 14px; margin-top: 5px;">為學生專屬規劃：運動專長【${selectedSport}】 × 第二興趣【${typedInterest}】</p>
+                        </div>
+                        ${reportHTML}
+                    </div>
+                    <` + `script>
+                        window.onload = function() {
+                            // 隱藏列印預覽視窗中的動作按鈕
+                            const btn = document.querySelector('button');
+                            if(btn) btn.style.display = 'none';
+                            window.print();
+                        }
+                    </` + `script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Initialize progress on load
+        window.onload = function () {
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
